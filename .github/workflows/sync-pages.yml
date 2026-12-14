@@ -26,12 +26,15 @@ jobs:
           node-version: '22'
       - name: Validar sincronizador
         run: node --test scripts/sync.test.mjs
-      - name: Ler planilha e validar dados
+      - name: Sincronizar temporadas 35 e 36
         run: node scripts/sync.mjs
       - name: Verificar JavaScript
         run: |
           node --check dist/app.js
           node --check dist/dashboard.js
+          node --check dist/season-teaser.js
+          node --check dist/weapon-honors.js
+          node --check dist/medal-participants.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

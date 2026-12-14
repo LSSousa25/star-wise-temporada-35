@@ -2,8 +2,8 @@ function renderDashboard(d){
   const s=d.summary,m=d.meta,query=sel=>document.querySelector(sel);
   const date=m.sourceDate||'não informada';
   const sync=new Date(m.syncedAt).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
-  query('.hero p[style]').textContent=(m.period||'Temporada 35')+' · Brasília';
-  query('.stats').innerHTML=[['Batalhas do clã',num(s.battles),'Alfa + Bravo'],['Aproveitamento',pct(s.rate),num(s.wins)+' vitórias confirmadas'],['Jogadores participantes',num(s.participants),'Membros atuais na T35'],['Dano médio por participação',num(s.meanDamage),'Estatísticas individuais']].map(r=>'<div class="stat"><span>'+esc(r[0])+'</span><strong>'+r[1]+'</strong><small>'+esc(r[2])+'</small></div>').join('');
+  query('.hero p[style]').textContent=(m.period||'Temporada '+m.season+'')+' · Brasília';
+  query('.stats').innerHTML=[['Batalhas do clã',num(s.battles),'Alfa + Bravo'],['Aproveitamento',pct(s.rate),num(s.wins)+' vitórias confirmadas'],['Jogadores participantes',num(s.participants),'Membros atuais na T'+m.season+''],['Dano médio por participação',num(s.meanDamage),'Estatísticas individuais']].map(r=>'<div class="stat"><span>'+esc(r[0])+'</span><strong>'+r[1]+'</strong><small>'+esc(r[2])+'</small></div>').join('');
   query('#panorama .grid2').innerHTML=d.teams.map(t=>'<article class="panel"><div class="team"><div><div class="eyebrow">Equipe</div><h3>'+esc(t.name)+'</h3></div><div class="rating">'+num(t.rating)+' <small style="font-size:11px">rating</small></div></div><div class="bar"><i style="width:'+t.rate*100+'%"></i></div><div class="detail"><span>'+num(t.battles)+' batalhas</span><span>'+num(t.wins)+' vitórias</span><span>'+pct(t.rate)+' aproveitamento</span></div></article>').join('');
   const coverage='Histórico detalhado: '+num(s.detailed)+' de '+num(s.battles)+' partidas ('+pct(s.detailed/s.battles)+'). '+num(s.pending)+' partidas ainda sem detalhes.';
   query('#panorama .note').textContent=coverage+' “Sem vitória” inclui eventuais empates, que a API do clã não separa.';
@@ -15,8 +15,8 @@ function renderDashboard(d){
   const board=query('.highlights').closest('section');board.id='condecoracoes';board.classList.add('honors-board');
   board.querySelector('.eyebrow').textContent='02 / Quadro de condecorações';
   board.querySelector('h2').textContent='Honra ao mérito da frota.';
-  board.querySelector('.head p').textContent='Condecorações simbólicas da STAR Wise · Temporada 35. Médias e taxas exigem pelo menos 20 batalhas. Participação e dano por detecção total consideram todos os jogadores.';
-  query('.highlights').innerHTML=awards.map(([label,p,index,format,unit],i)=>'<article class="award honor honor-'+i+'"><div class="medal" aria-hidden="true"><div class="ribbon"></div><div class="medal-ring"><span>'+symbols[i]+'</span></div></div><div class="honor-title">'+honors[i]+'</div><small class="honor-citation">'+esc(label)+'</small><h3>'+esc(p?.[0]||'Sem amostra elegível')+'</h3><div class="honor-result"><b>'+(p?format(p[index]):'—')+'</b><small>'+esc(unit)+'</small></div><div class="honor-seal">STAR WISE · T35</div></article>').join('');
+  board.querySelector('.head p').textContent='Condecorações simbólicas da STAR Wise · Temporada '+m.season+'. Médias e taxas exigem pelo menos 20 batalhas. Participação e dano por detecção total consideram todos os jogadores.';
+  query('.highlights').innerHTML=awards.map(([label,p,index,format,unit],i)=>'<article class="award honor honor-'+i+'"><div class="medal" aria-hidden="true"><div class="ribbon"></div><div class="medal-ring"><span>'+symbols[i]+'</span></div></div><div class="honor-title">'+honors[i]+'</div><small class="honor-citation">'+esc(label)+'</small><h3>'+esc(p?.[0]||'Sem amostra elegível')+'</h3><div class="honor-result"><b>'+(p?format(p[index]):'—')+'</b><small>'+esc(unit)+'</small></div><div class="honor-seal">STAR WISE · T'+m.season+'</div></article>').join('');
   renderMedalParticipants(d);
   query('#mapas > p').textContent='Compare o aproveitamento e a quantidade de vitórias e derrotas em cada mapa, considerando somente as partidas detalhadas.';
   query('#mapas .note').textContent=coverage+' O ranking pode mudar com os registros faltantes.';
@@ -32,7 +32,9 @@ function renderDashboard(d){
   const paragraphs=query('#fontes').querySelectorAll('p');
   paragraphs[0].textContent='Última sincronização bem-sucedida: '+sync+' (Brasília). Data de coleta informada na planilha: '+date+'. O GitHub consulta a planilha a cada hora; alterações aparecem após uma execução bem-sucedida e sua publicação.';
   paragraphs[2].textContent=m.closing||'As datas e previsões da campanha seguem as informações registradas na planilha.';
-  query('footer span:last-child').textContent='Temporada 35 · Sincronizado em '+sync;
+  if(m.sourceNote){const note=document.createElement('p');note.className='note';note.textContent=m.sourceNote;query('#fontes').append(note);}
+  const sourceLink=query('#fontes a[href*="docs.google.com/spreadsheets"]');if(sourceLink)sourceLink.href='https://docs.google.com/spreadsheets/d/'+m.sheetId+'/edit?gid='+(m.sheetGid||35001002);
+  query('footer span:last-child').textContent='Temporada '+m.season+' · Sincronizado em '+sync;
   const status=document.createElement('p');status.className='note';status.textContent='Sincronização automática · Última atualização: '+sync+' (Brasília).';
   if(Date.now()-Date.parse(m.syncedAt)>3*60*60*1000)status.textContent+=' A atualização pode estar atrasada; confira a planilha original.';
   query('#panorama').prepend(status);

@@ -1,12 +1,19 @@
-# STAR Wise — Temporada 35
+# STAR Wise — Temporadas 35 e 36
 
 Site estático com sincronização automática da planilha original. Sem dependências npm, senhas ou credenciais.
 
 ## Como funciona
 
-O GitHub Actions consulta as abas Resumo, Jogadores T35, Batalhas e Destruições T35 a cada hora, no minuto 17 (UTC). Também executa ao enviar código para main e pelo botão Run workflow. O agendamento pode sofrer atrasos do GitHub; não é atualização em tempo real.
+O GitHub Actions consulta as duas temporadas a cada hora, no minuto 17 (UTC). Também executa ao enviar código para main e pelo botão Run workflow. O agendamento pode sofrer atrasos do GitHub; não é atualização em tempo real.
 
-O sincronizador lê duas vezes para detectar mudanças durante a coleta, valida totais e cobertura e só então substitui dist/data.json. Todos os indicadores, destaques, equipes, mapas, jogadores, armamentos e datas são renderizados a partir desse arquivo. Se a coleta falhar, o workflow para antes da publicação e o site anterior continua no ar. O navegador mostra quando ocorreu a última sincronização bem-sucedida e sinaliza atraso superior a três horas.
+- T35: Resumo, Jogadores T35, Batalhas e Destruições T35.
+- T36: Coleta T36, Jogadores T36, Batalhas T36 e Base Destruições T36.
+
+As abas de apresentação da T36 ainda contêm referências à T35. Por isso, os totais da T36 vêm de Coleta T36; mapas e medalhas são calculados a partir das bases individuais e de batalhas da T36. Não há alteração na planilha.
+
+A página inicial mantém a T35 e inclui uma seção de resumo da T36. O painel completo da T36 fica em temporada36.html. Ambas as páginas têm navegação entre temporadas.
+
+O sincronizador lê duas vezes para detectar mudanças durante a coleta e valida as duas temporadas antes de salvar dist/data.json (T35) e dist/data36.json (T36). Todos os indicadores, destaques, equipes, mapas, jogadores, armamentos e datas são renderizados a partir do arquivo da temporada selecionada. Se a coleta falhar, o workflow para antes da publicação e o site anterior continua no ar. O navegador mostra quando ocorreu a última sincronização bem-sucedida e sinaliza atraso superior a três horas.
 
 A fonte continua sendo a planilha: este código não consulta diretamente a API do jogo nem atualiza a planilha. Os dados do jogo só mudam no site depois que a planilha for atualizada.
 
@@ -33,6 +40,6 @@ npm run sync
 
 Sirva dist/ por um servidor HTTP para visualizar. Não abra index.html diretamente por file://, pois o navegador precisa ler data.json.
 
-As validações rejeitam alterações incompatíveis da estrutura, números inválidos, duplicações, divergências de totais e temporadas diferentes da 35. Uma nova temporada exige adaptação explícita.
+As validações rejeitam alterações incompatíveis da estrutura, números inválidos, duplicações, divergências de totais e dados de outra temporada. A T36 valida a conta de cada jogador e calcula “Sem classificação” pelo total menos os cinco armamentos informados na API; o layout de doze colunas com saldo explícito também é aceito. Novas temporadas exigem adaptação explícita.
 
 Documentação: [agendamentos do GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) · [GitHub Pages com Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
