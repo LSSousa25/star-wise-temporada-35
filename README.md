@@ -4,7 +4,7 @@ Site estático com sincronização automática da planilha original. Sem depend�
 
 ## Como funciona
 
-O GitHub Actions consulta as duas temporadas a cada hora, no minuto 17 (UTC). Também executa ao enviar código para main e pelo botão Run workflow. O agendamento pode sofrer atrasos do GitHub; não é atualização em tempo real.
+O GitHub Actions sincroniza as duas temporadas uma vez por dia, às 09h17 no horário de Brasília (12h17 UTC). O GitHub pode atrasar o início. O botão Run workflow permite uma sincronização manual.
 
 - T35: Resumo, Jogadores T35, Batalhas e Destruições T35.
 - T36: Coleta T36, Jogadores T36, Batalhas T36 e Base Destruições T36.
@@ -13,7 +13,7 @@ As abas de apresentação da T36 ainda contêm referências à T35. Por isso, os
 
 A página inicial abre a temporada atual (T36), também acessível por temporada36.html. A T35 fica arquivada em temporada35.html; arquivo.html reúne as temporadas encerradas. A barra fixa destaca a atual e preserva a seção aberta ao trocar de temporada. Os atalhos incluem mapas, tripulação, medalhas, armamentos e batalhas.
 
-O sincronizador lê duas vezes para detectar mudanças durante a coleta e valida as duas temporadas antes de salvar dist/data.json (T35) e dist/data36.json (T36). Todos os indicadores, destaques, equipes, mapas, jogadores, armamentos e datas são renderizados a partir do arquivo da temporada selecionada. Se a coleta falhar, o workflow para antes da publicação e o site anterior continua no ar. O navegador mostra quando ocorreu a última sincronização bem-sucedida e sinaliza atraso superior a três horas.
+O sincronizador lê duas vezes para detectar mudanças durante a coleta e valida as duas temporadas antes de salvar dist/data.json (T35) e dist/data36.json (T36). Todos os indicadores, destaques, equipes, mapas, jogadores, armamentos e datas são renderizados a partir do arquivo da temporada selecionada. Se a coleta falhar, o workflow para antes da publicação e o site anterior continua no ar. O navegador mostra quando ocorreu a última sincronização bem-sucedida e sinaliza atraso superior a 27 horas.
 
 A fonte continua sendo a planilha: este código não consulta diretamente a API do jogo nem atualiza a planilha. Os dados do jogo só mudam no site depois que a planilha for atualizada.
 

@@ -30,12 +30,12 @@ function renderDashboard(d){
   renderWeaponDetails(d);
   renderWeaponHonors(d);
   const paragraphs=query('#fontes').querySelectorAll('p');
-  paragraphs[0].textContent='Última sincronização bem-sucedida: '+sync+' (Brasília). Data de coleta informada na planilha: '+date+'. O GitHub consulta a planilha a cada hora; alterações aparecem após uma execução bem-sucedida e sua publicação.';
+  paragraphs[0].textContent='Última sincronização bem-sucedida: '+sync+' (Brasília). Data de coleta informada na planilha: '+date+'. O GitHub consulta a planilha uma vez por dia, às 09h17 (Brasília). As alterações aparecem após a publicação.';
   paragraphs[2].textContent=m.closing||'As datas e previsões da campanha seguem as informações registradas na planilha.';
   if(m.sourceNote){const note=document.createElement('p');note.className='note';note.textContent=m.sourceNote;query('#fontes').append(note);}
   const sourceLink=query('#fontes a[href*="docs.google.com/spreadsheets"]');if(sourceLink)sourceLink.href='https://docs.google.com/spreadsheets/d/'+m.sheetId+'/edit?gid='+(m.sheetGid||35001002);
   query('footer span:last-child').textContent='Temporada '+m.season+' · Sincronizado em '+sync;
   const status=document.createElement('p');status.className='note';status.textContent='Sincronização automática · Última atualização: '+sync+' (Brasília).';
-  if(Date.now()-Date.parse(m.syncedAt)>3*60*60*1000)status.textContent+=' A atualização pode estar atrasada; confira a planilha original.';
+  if(Date.now()-Date.parse(m.syncedAt)>27*60*60*1000)status.textContent+=' A atualização pode estar atrasada; confira a planilha original.';
   query('#panorama').prepend(status);
 }
